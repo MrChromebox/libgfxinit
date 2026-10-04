@@ -13,6 +13,7 @@
 -- GNU General Public License for more details.
 --
 
+with HW.GFX.GMA.Config_Helpers;
 with HW.GFX.GMA.Panel;
 with HW.GFX.GMA.PLLs;
 with HW.GFX.GMA.DPIO;
@@ -25,6 +26,11 @@ package body HW.GFX.GMA.Connectors
 is
 
    use type SoC.SoC_Port;
+
+   -- The power sequencer and backlight PWM of a panel belong to a pipe.
+   Panel_Pipe : constant array (Valid_Panels) of PLLs.DPLL_Pipe :=
+     (Panel_1 => Primary,
+      Panel_2 => Secondary);
 
    procedure Post_Reset_Off is null;
    procedure Initialize is null;
@@ -136,6 +142,26 @@ is
       SoC.HDMI.All_Off;
    end Post_All_Off;
 
-   procedure Arrange_Pipe_Assignments (Configs : in out Pipe_Configs) is null;
+   ----------------------------------------------------------------------------
+
+   procedure Arrange_Pipe_Assignments (Configs : in out Pipe_Configs)
+   is
+   begin
+      for P in Valid_Panels loop
+         for Pipe in Pipe_Index loop
+            if Pipe /= Panel_Pipe (P) and then
+               Configs (Pipe).Port /= Disabled and then
+               Config_Helpers.To_Panel (Configs (Pipe).Port) = P
+            then
+               declare
+                  Tmp : constant Pipe_Config := Configs (Panel_Pipe (P));
+               begin
+                  Configs (Panel_Pipe (P)) := Configs (Pipe);
+                  Configs (Pipe) := Tmp;
+               end;
+            end if;
+         end loop;
+      end loop;
+   end Arrange_Pipe_Assignments;
 
 end HW.GFX.GMA.Connectors;

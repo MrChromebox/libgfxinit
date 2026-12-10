@@ -309,6 +309,19 @@ is
    procedure Arrange_Pipe_Assignments (Configs : in out Pipe_Configs)
    is
    begin
+      if Config.Has_Fixed_Port_D_Pipe then
+         for Pipe in Primary .. Secondary loop
+            if Configs (Pipe).Port in DP3 | HDMI3 then
+               declare
+                  Tmp : constant Pipe_Config := Configs (Tertiary);
+               begin
+                  Configs (Tertiary) := Configs (Pipe);
+                  Configs (Pipe) := Tmp;
+               end;
+            end if;
+         end loop;
+      end if;
+
       for P in Valid_Panels loop
          for Pipe in Pipe_Index loop
             if Pipe /= Panel_Pipe (P) and then

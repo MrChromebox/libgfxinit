@@ -136,4 +136,6 @@ is
       SoC.HDMI.All_Off;
    end Post_All_Off;
 
+   procedure Arrange_Pipe_Assignments (Configs : in out Pipe_Configs) is null;
+
 end HW.GFX.GMA.Connectors;

@@ -434,4 +434,6 @@ package body HW.GFX.GMA.Connectors is
       GMA.Combo_Phy.Initialize;
    end Initialize;
 
+   procedure Arrange_Pipe_Assignments (Configs : in out Pipe_Configs) is null;
+
 end HW.GFX.GMA.Connectors;

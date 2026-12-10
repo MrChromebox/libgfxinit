@@ -19,7 +19,6 @@ with HW.GFX.GMA.Config_Helpers;
 with HW.GFX.GMA.I2C;
 with HW.GFX.GMA.DP_Aux_Ch;
 with HW.GFX.GMA.Panel;
-with HW.GFX.GMA.Connectors;
 with HW.GFX.GMA.Port_Detect;
 with HW.GFX.GMA.Power_And_Clocks;
 
@@ -261,19 +260,6 @@ is
          end loop;
          exit when not Success;
       end loop;
-
-      -- On pre-i965 hardware, LVDS must use Pipe B (Secondary).
-      -- If the scan assigned LVDS to Primary, swap with Secondary.
-      if Config.LVDS_Needs_Pipe_B and
-         Configs (Primary).Port = LVDS
-      then
-         declare
-            Tmp : constant Pipe_Config := Configs (Secondary);
-         begin
-            Configs (Secondary) := Configs (Primary);
-            Configs (Primary) := Tmp;
-         end;
-      end if;
 
       -- Restore power settings
       if not Keep_Power then

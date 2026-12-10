@@ -301,6 +301,7 @@ is
    begin
       Old_Configs := Cur_Configs;
       New_Configs := Configs;
+      Connectors.Arrange_Pipe_Assignments (New_Configs);
 
       -- validate new configs, filter invalid configs and those waiting for HPD
       for Pipe in Pipe_Index loop

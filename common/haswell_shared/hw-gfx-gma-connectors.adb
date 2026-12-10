@@ -126,4 +126,6 @@ package body HW.GFX.GMA.Connectors is
       end loop;
    end Post_All_Off;
 
+   procedure Arrange_Pipe_Assignments (Configs : in out Pipe_Configs) is null;
+
 end HW.GFX.GMA.Connectors;

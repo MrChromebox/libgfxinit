@@ -112,4 +112,19 @@ is
       GMCH.VGA.Off;
    end Post_All_Off;
 
+   ----------------------------------------------------------------------------
+
+   procedure Arrange_Pipe_Assignments (Configs : in out Pipe_Configs)
+   is
+   begin
+      if Config.LVDS_Needs_Pipe_B and Configs (Primary).Port = LVDS then
+         declare
+            Tmp : constant Pipe_Config := Configs (Secondary);
+         begin
+            Configs (Secondary) := Configs (Primary);
+            Configs (Primary) := Tmp;
+         end;
+      end if;
+   end Arrange_Pipe_Assignments;
+
 end HW.GFX.GMA.Connectors;

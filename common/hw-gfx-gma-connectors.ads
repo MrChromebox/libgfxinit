@@ -51,4 +51,10 @@ private package HW.GFX.GMA.Connectors is
    procedure Pre_All_Off;
    procedure Post_All_Off;
 
+   pragma Warnings (GNATprove, Off, """Configs"" is not modified, could be IN",
+                    Reason => "Only effects some platforms");
+   -- Move outputs to the pipes that can drive them.
+   procedure Arrange_Pipe_Assignments (Configs : in out Pipe_Configs);
+   pragma Warnings (GNATprove, On, """Configs"" is not modified, could be IN");
+
 end HW.GFX.GMA.Connectors;

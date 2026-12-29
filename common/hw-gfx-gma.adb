@@ -403,6 +403,32 @@ is
       if Update_Power then
          Power_And_Clocks.Power_Down (Old_Configs, New_Configs, Cur_Configs);
       end if;
+
+      -- Publish GOP SWF18 pipe/output bits for OS handoff.
+      if Config.Skylake_On then
+         declare
+            Value : Word32 := 0;
+            Bit   : Word32;
+            Shift : Natural;
+         begin
+            for Pipe in Pipe_Index loop
+               if Cur_Configs (Pipe).Port /= Disabled then
+                  Bit :=
+                    (case Cur_Configs (Pipe).Port is
+                        when Analog        => 1,
+                        when LVDS | eDP    => 8,
+                        when others        => 4);
+                  Shift :=
+                    (case Pipe is
+                        when Primary   => 0,
+                        when Secondary => 8,
+                        when Tertiary  => 16);
+                  Value := Value or (Bit * 2 ** Shift);
+               end if;
+            end loop;
+            Registers.Write (Registers.SWF_ILK_18, Value);
+         end;
+      end if;
    end Update_Outputs;
 
    procedure Get_Active_Configs (Configs : out Pipe_Configs)
